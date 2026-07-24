@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Salatiel Barros — Full Stack Developer. Transformando ideias em soluções digitais completas."/>
+  <title>Salatiel Barros · Full Stack Developer</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Clash+Display:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS BAR -->
+<div id="scroll-progress"></div>
+
+<!-- SCROLL TO TOP BUTTON -->
+<button 
+  id="scroll-top" 
+  aria-label="Scroll to top"
+  title="Voltar ao topo"
+>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
+
+<!-- PARTICLE ANIMATION CANVAS -->
+<canvas id="particles-canvas"></canvas>
+<div class="grid-overlay"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-code">
+    <span><span class="lc-g">import</span> <span class="lc-c">Portfolio</span> <span class="lc-g">from</span> <span class="lc-y">'./salatiel-barros'</span></span>
+    <span><span class="lc-g">const</span> dev <span class="lc-m">= new</span> <span class="lc-c">Developer</span><span class="lc-m">()</span></span>
+    <span>dev<span class="lc-m">.</span><span class="lc-c">setStack</span><span class="lc-m">([</span><span class="lc-y">'React'</span><span class="lc-m">, </span><span class="lc-y">'TypeScript'</span><span class="lc-m">, </span><span class="lc-y">'Node.js'</span><span class="lc-m">])</span></span>
+    <span>dev<span class="lc-m">.</span><span class="lc-c">setLocation</span><span class="lc-m">(</span><span class="lc-y">'Brasília, BR'</span><span class="lc-m">)</span></span>
+    <span><span class="lc-m">// </span><span class="lc-g">ready to build amazing things ✓</span></span>
+  </div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- ══════════════════════ NAVIGATION ══════════════════════ -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    <span>salatiel<span style="color:var(--muted)">-dev</span></span>
+  </div>
+  
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#stack">stack</a></li>
+    <li><a href="#projects">projetos</a></li>
+    <li><a href="#learning">estudando</a></li>
+    <li><a href="#contact" class="nav-cta">// contato</a></li>
+  </ul>
+  
+  <button 
+    class="nav-menu-btn" 
+    id="menuBtn" 
+    aria-label="Toggle navigation menu"
+    aria-expanded="false"
+    aria-controls="mobile-nav"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAVIGATION -->
+<nav 
+  id="mobile-nav" 
+  role="navigation" 
+  aria-label="Mobile navigation"
+  aria-hidden="true"
+>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#stack" class="mobile-link">Stack</a>
+  <a href="#projects" class="mobile-link">Projetos</a>
+  <a href="#learning" class="mobile-link">Estudando</a>
+  <a href="#contact" class="mobile-link">Contato</a>
+</nav>
+
+<!-- ══════════════════════ HERO SECTION ══════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      DISPONÍVEL PARA OPORTUNIDADES
+    </div>
+
+    <h1 class="hero-h1">
+      <div class="line1">Salatiel</div>
+      <div class="line2">Barros</div>
+      <div class="line3">Full Stack</div>
+    </h1>
+
+    <div class="hero-desc-row">
+      <div class="hero-desc-line"></div>
+      <p class="hero-desc">
+        Transformando ideias em <em>soluções digitais completas</em>.<br/>
+        Foco em performance, responsividade e experiência do usuário.
+        Unindo a beleza do Front com a potência do Back.
+      </p>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-g">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h6l3 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+        Ver Projetos
+      </a>
+      <a href="https://github.com/salatiel-dev" target="_blank" rel="noopener noreferrer" class="btn btn-o">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:salatiel.it.br@gmail.com" class="btn btn-c">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        E-mail
+      </a>
+    </div>
+
+    <!-- Terminal Output -->
+    <div class="hero-terminal" role="region" aria-label="Terminal output">
+      <header class="term-bar">
+        <span class="term-dot" style="background:#ff5f57"></span>
+        <span class="term-dot" style="background:#febc2e"></span>
+        <span class="term-dot" style="background:#28c840"></span>
+        <span class="term-bar-title">salatiel@portfolio ~ zsh</span>
+      </header>
+      <article class="term-body" id="terminal-output">
+        <div><span class="tp">❯ </span><span class="tc" id="type1"></span></div>
+        <div id="term-rest">
+          <div><span class="to">→ </span><span class="tv">Salatiel Barros</span><span class="to"> | Full Stack Developer</span></div>
+          <div style="margin-top:8px"><span class="tp">❯ </span><span class="tc">cat stack.json</span></div>
+          <div><span class="to">→ </span><span class="tv">React</span><span class="to">, </span><span class="tv">TypeScript</span><span class="to">, </span><span class="tv">Node.js</span><span class="to">, </span><span class="tv">PostgreSQL</span></div>
+          <div style="margin-top:8px"><span class="tp">❯ </span><span class="tc">echo $LOCATION</span></div>
+          <div><span class="to">→ </span><span class="ty">Brasília, DF — Brasil</span></div>
+          <div style="margin-top:8px"><span class="tp">❯ </span><span class="tc">git log --oneline -1</span></div>
+          <div><span class="to">→ </span><span class="tv">a3f9d2e</span><span class="to"> always learning, always building</span><span class="tcursor"></span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Statistics -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="4">0</span>
+        <span class="hero-stat-label">PROJETOS PUBLICADOS</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="10">0</span>
+        <span class="hero-stat-label">TECNOLOGIAS NO STACK</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="100" data-suffix="%">0</span>
+        <span class="hero-stat-label">COMPROMETIMENTO</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">∞</span>
+        <span class="hero-stat-label">VONTADE DE APRENDER</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══════════════════════ ABOUT SECTION ══════════════════════ -->
+<section id="about">
+  <div class="reveal">
+    <div class="sec-label">// 01 — sobre mim</div>
+    <h2 class="sec-title">Quem sou <span>eu</span></h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-img-wrap reveal reveal-d1">
+      <div class="about-img-box">
+        🧑‍💻
+        <div class="about-tag">Full Stack Dev</div>
+      </div>
+      <div class="about-deco-1"></div>
+      <div class="about-deco-2"></div>
+      <div class="about-traits">
+        <div class="about-trait">
+          <span class="about-trait-icon">📍</span>
+          <div class="about-trait-text">
+            <strong>Localização</strong>
+            Brasília, DF — Brasil
+          </div>
+        </div>
+        <div class="about-trait">
+          <span class="about-trait-icon">🎯</span>
+          <div class="about-trait-text">
+            <strong>Foco atual</strong>
+            Tornar-me Full Stack completo
+          </div>
+        </div>
+        <div class="about-trait">
+          <span class="about-trait-icon">💼</span>
+          <div class="about-trait-text">
+            <strong>Status</strong>
+            Aberto a oportunidades
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right reveal reveal-d2">
+      <p class="about-bio">
+        Sou o <em>Salatiel</em>, desenvolvedor Full Stack em construção, apaixonado por
+        transformar ideias em produtos digitais reais. Minha jornada une
+        a <em>precisão do código</em> com a <em>beleza do design</em> —
+        criando interfaces que impressionam e backends que sustentam.
+      </p>
+      <blockquote class="about-quote">
+        "Sempre em busca do próximo nível. Código revisado e conhecimento
+        compartilhado valem ouro."
+        <strong>— Salatiel Barros</strong>
+      </blockquote>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="stat-num" data-count="4">0</span>
+          <span class="stat-lbl">PROJETOS</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" data-count="10">0</span>
+          <span class="stat-lbl">TECNOLOGIAS</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">∞</span>
+          <span class="stat-lbl">APRENDIZADO</span>
+        </div>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted2);margin-bottom:16px;letter-spacing:.05em">INTERESSES & HOBBIES</p>
+      <div class="about-hobbies">
+        <div class="hobby-tag">🎮 Gaming</div>
+        <div class="hobby-tag">🎵 Música</div>
+        <div class="hobby-tag">💻 Open Source</div>
+        <div class="hobby-tag">📚 Tecnologia</div>
+        <div class="hobby-tag">🎨 UI Design</div>
+        <div class="hobby-tag">🏗️ Side Projects</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-section reveal" style="margin-top:80px">
+    <h3 class="sec-label" style="margin-bottom:32px">// jornada</h3>
+    <ol class="timeline">
+      <li class="tl-item">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <time class="tl-year">2024 — PRESENTE</time>
+        <h4 class="tl-title">Full Stack Developer em Formação</h4>
+        <p class="tl-sub">Backend, APIs & Infraestrutura</p>
+        <p class="tl-desc">Mergulhando fundo em Node.js, Express, Prisma e PostgreSQL. Aprendendo Docker para containerização, arquitetura de software e boas práticas de desenvolvimento escalável.</p>
+      </li>
+      <li class="tl-item">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <time class="tl-year">2023</time>
+        <h4 class="tl-title">Frontend Developer</h4>
+        <p class="tl-sub">React, TypeScript & APIs</p>
+        <p class="tl-desc">Domínio de React com Hooks e Context API, TypeScript avançado, consumo de APIs REST e desenvolvimento de SPAs modernas com foco em UX e performance.</p>
+      </li>
+      <li class="tl-item">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <time class="tl-year">2022</time>
+        <h4 class="tl-title">Início na Programação</h4>
+        <p class="tl-sub">HTML, CSS & JavaScript</p>
+        <p class="tl-desc">Primeiros passos com HTML5 semântico, CSS3 avançado com animações e JavaScript ES6+. Construção dos primeiros projetos — landing pages, galeria dinâmica e ferramentas para devs.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══════════════════════ STACK SECTION ══════════════════════ -->
+<section id="stack">
+  <div class="reveal">
+    <div class="sec-label">// 02 — arsenal tecnológico</div>
+    <h2 class="sec-title">Meu <span>Stack</span></h2>
+    <p class="sec-sub">Tecnologias que uso para construir aplicações completas, da interface ao servidor.</p>
+  </div>
+
+  <div class="stack-layout">
+    <!-- FRONTEND -->
+    <div class="stack-cat reveal reveal-d1">
+      <div class="stack-cat-hd">
+        <span class="stack-cat-icon">🎨</span> FRONTEND
+      </div>
+      <div class="tech-list">
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=html" alt="HTML5"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">HTML5 <span>Sólido</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="90"></div></div>
+          </div>
+        </div>
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=css" alt="CSS3"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">CSS3 + Animações <span>Avançado</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="85"></div></div>
+          </div>
+        </div>
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=js" alt="JavaScript"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">JavaScript ES6+ <span>Avançado</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="82"></div></div>
+          </div>
+        </div>
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">TypeScript <span>Intermediário</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="70"></div></div>
+          </div>
+        </div>
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=react" alt="React"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">React <span>Intermediário</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="72"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACKEND -->
+    <div class="stack-cat reveal reveal-d2">
+      <div class="stack-cat-hd">
+        <span class="stack-cat-icon">⚙️</span> BACKEND & DATABASE
+      </div>
+      <div class="tech-list">
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">Node.js <span>Estudando</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="55"></div></div>
+          </div>
+        </div>
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=express" alt="Express"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">Express <span>Estudando</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="50"></div></div>
+          </div>
+        </div>
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=prisma" alt="Prisma ORM"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">Prisma ORM <span>Estudando</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="48"></div></div>
+          </div>
+        </div>
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=postgresql" alt="PostgreSQL"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">PostgreSQL <span>Básico-Interm.</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="52"></div></div>
+          </div>
+        </div>
+        <div class="tech-item">
+          <img src="https://skillicons.dev/icons?i=docker" alt="Docker"/>
+          <div class="tech-item-info">
+            <div class="tech-item-name">Docker <span>Iniciando</span></div>
+            <div class="tech-bar"><div class="tech-bar-fill" data-width="35"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="stack-tools reveal">
+      <div class="stack-cat-hd">
+        <span class="stack-cat-icon">🧰</span> FERRAMENTAS & WORKFLOW
+      </div>
+      <div class="tools-grid">
+        <div class="tool-chip"><img src="https://skillicons.dev/icons?i=git" alt="Git"/> Git</div>
+        <div class="tool-chip"><img src="https://skillicons.dev/icons?i=github" alt="GitHub"/> GitHub</div>
+        <div class="tool-chip"><img src="https://skillicons.dev/icons?i=vscode" alt="VSCode"/> VSCode</div>
+        <div class="tool-chip"><img src="https://skillicons.dev/icons?i=idea" alt="DBeaver"/> DBeaver</div>
+        <div class="tool-chip">🔌 REST APIs</div>
+        <div class="tool-chip">⚡ Vite</div>
+        <div class="tool-chip">🎨 Figma</div>
+        <div class="tool-chip">📦 npm / yarn</div>
+        <div class="tool-chip">🧪 Insomnia / Postman</div>
+        <div class="tool-chip">🖥️ Linux</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══════════════════════ PROJECTS SECTION ══════════════════════ -->
+<section id="projects">
+  <div class="reveal">
+    <div class="sec-label">// 03 — projetos</div>
+    <h2 class="sec-title">O que <span>construí</span></h2>
+    <p class="sec-sub">Projetos reais desenvolvidos com foco em design, performance e experiência do usuário.</p>
+  </div>
+
+  <div class="projects-layout">
+
+    <!-- FEATURED PROJECT -->
+    <div class="project-featured reveal">
+      <div class="project-accent"></div>
+      <div>
+        <div class="project-label">★ PROJETO EM DESTAQUE</div>
+        <div class="project-name">Landing Page Moderna</div>
+        <div class="project-desc">Design estiloso, totalmente responsiva e interativa. Construída com foco em UX, animações CSS avançadas e performance no carregamento. Layout adaptável para todos os tamanhos de tela.</div>
+        <div class="project-tags">
+          <span class="ptag">HTML5</span>
+          <span class="ptag">CSS3</span>
+          <span class="ptag">JavaScript</span>
+          <span class="ptag">Animações</span>
+          <span class="ptag">Responsivo</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/salatiel-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="plink">
+            Ver código
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="https://github.com/salatiel-dev" target="_blank" rel="noopener noreferrer" class="plink plink-alt">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Demo
+          </a>
+        </div>
+      </div>
+      <div class="project-visual">🌐</div>
+    </div>
+
+    <!-- SMALL PROJECTS GRID -->
+    <div class="projects-small">
+      <div class="project-card reveal reveal-d1">
+        <div class="pc-icon">💼</div>
+        <div class="pc-name">Portfólio Pessoal</div>
+        <div class="pc-desc">Apresentação profissional com animações modernas, identidade visual marcante e seções bem estruturadas.</div>
+        <div class="pc-tags">
+          <span class="pc-tag">HTML</span>
+          <span class="pc-tag">CSS</span>
+          <span class="pc-tag">JS</span>
+        </div>
+        <a href="https://github.com/salatiel-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="pc-link">
+          GitHub <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card reveal reveal-d2">
+        <div class="pc-icon">🎨</div>
+        <div class="pc-name">Gerador de Cores HEX</div>
+        <div class="pc-desc">Ferramenta simples e prática para designers e devs gerarem e copiarem paletas de cores com um clique.</div>
+        <div class="pc-tags">
+          <span class="pc-tag">JavaScript</span>
+          <span class="pc-tag">CSS3</span>
+          <span class="pc-tag">DOM</span>
+        </div>
+        <a href="https://github.com/salatiel-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="pc-link">
+          GitHub <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card reveal reveal-d3">
+        <div class="pc-icon">🖼️</div>
+        <div class="pc-name">Galeria Dinâmica</div>
+        <div class="pc-desc">Galeria de imagens com transições suaves, efeitos visuais modernos e layout responsivo em CSS Grid.</div>
+        <div class="pc-tags">
+          <span class="pc-tag">CSS Grid</span>
+          <span class="pc-tag">JavaScript</span>
+          <span class="pc-tag">Animações</span>
+        </div>
+        <a href="https://github.com/salatiel-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="pc-link">
+          GitHub <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- GitHub CTA -->
+    <div class="github-cta reveal">
+      <div class="github-cta-text">
+        <h3>Mais projetos no GitHub</h3>
+        <p>Confira <span>repositórios públicos</span>, contribuições e código aberto em andamento.</p>
+      </div>
+      <a href="https://github.com/salatiel-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-g">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        Ver todos os repositórios
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══════════════════════ LEARNING SECTION ══════════════════════ -->
+<section id="learning">
+  <div class="reveal">
+    <div class="sec-label">// 04 — aprendizado contínuo</div>
+    <h2 class="sec-title">O que estou <span>estudando</span></h2>
+    <p class="sec-sub">Em constante evolução. Explorando backend e infraestrutura para me tornar um Full Stack completo.</p>
+  </div>
+
+  <div class="learning-layout">
+    <div class="learning-card reveal reveal-d1">
+      <div class="lc-header">
+        <div class="lc-icon-wrap">⚛️</div>
+        <span class="lc-badge progress">EM PROGRESSO</span>
+      </div>
+      <div class="lc-name">React Avançado</div>
+      <div class="lc-desc">Aprofundando em padrões avançados, performance e arquitetura de aplicações React escaláveis.</div>
+      <div class="lc-items">
+        <div class="lc-item">Componentes reutilizáveis e modulares</div>
+        <div class="lc-item">Gerenciamento de estado com Hooks e Context API</div>
+        <div class="lc-item">Interfaces dinâmicas e interativas</div>
+        <div class="lc-item">SPAs com React Router</div>
+      </div>
+    </div>
+
+    <div class="learning-card reveal reveal-d2">
+      <div class="lc-header">
+        <div class="lc-icon-wrap">🟦</div>
+        <span class="lc-badge progress">EM PROGRESSO</span>
+      </div>
+      <div class="lc-name">TypeScript</div>
+      <div class="lc-desc">Tipagem estática para escrever código mais seguro, legível e escalável no ecossistema React.</div>
+      <div class="lc-items">
+        <div class="lc-item">Interfaces e types para código limpo</div>
+        <div class="lc-item">Generics, Union Types e Utility Types</div>
+        <div class="lc-item">Integração com React e Node.js</div>
+        <div class="lc-item">Evitar erros em tempo de execução</div>
+      </div>
+    </div>
+
+    <div class="learning-card reveal reveal-d1">
+      <div class="lc-header">
+        <div class="lc-icon-wrap">🗄️</div>
+        <span class="lc-badge">ESTUDANDO</span>
+      </div>
+      <div class="lc-name">Node.js & Express</div>
+      <div class="lc-desc">Construindo APIs RESTful robustas e servidores escaláveis com o ecossistema Node.</div>
+      <div class="lc-items">
+        <div class="lc-item">Criação de APIs RESTful</div>
+        <div class="lc-item">Middlewares e autenticação JWT</div>
+        <div class="lc-item">ORM Prisma com PostgreSQL</div>
+        <div class="lc-item">Protocolo HTTP avançado</div>
+      </div>
+    </div>
+
+    <div class="learning-card reveal reveal-d2">
+      <div class="lc-header">
+        <div class="lc-icon-wrap">🌐</div>
+        <span class="lc-badge progress">EM PROGRESSO</span>
+      </div>
+      <div class="lc-name">APIs & Integração</div>
+      <div class="lc-desc">Conectando frontend ao backend de forma eficiente, tratando erros e otimizando performance.</div>
+      <div class="lc-items">
+        <div class="lc-item">Consumo de REST e GraphQL</div>
+        <div class="lc-item">Promises, async/await, fetch/axios</div>
+        <div class="lc-item">Tratamento de erros e loading states</div>
+        <div class="lc-item">Front-end conectado ao back-end</div>
+      </div>
+    </div>
+
+    <div class="learning-card reveal reveal-d1">
+      <div class="lc-header">
+        <div class="lc-icon-wrap">🐳</div>
+        <span class="lc-badge">ESTUDANDO</span>
+      </div>
+      <div class="lc-name">Docker & DevOps</div>
+      <div class="lc-desc">Containerização para ambientes consistentes e primeiros passos em infraestrutura moderna.</div>
+      <div class="lc-items">
+        <div class="lc-item">Containers e imagens Docker</div>
+        <div class="lc-item">Docker Compose para multi-serviços</div>
+        <div class="lc-item">Ambientes de dev consistentes</div>
+        <div class="lc-item">Gerenciamento com DBeaver</div>
+      </div>
+    </div>
+
+    <div class="learning-card reveal reveal-d2">
+      <div class="lc-header">
+        <div class="lc-icon-wrap">💡</div>
+        <span class="lc-badge">CONTÍNUO</span>
+      </div>
+      <div class="lc-name">JavaScript Moderno</div>
+      <div class="lc-desc">Refinando domínio do JS moderno para código limpo, performático e de fácil manutenção.</div>
+      <div class="lc-items">
+        <div class="lc-item">ES6+: destructuring, spread, modules</div>
+        <div class="lc-item">DOM manipulation e event handling</div>
+        <div class="lc-item">Refatoração e design patterns</div>
+        <div class="lc-item">Componentes dinâmicos e animações</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Currently Learning -->
+  <section class="currently-section reveal" style="margin-top:64px">
+    <h3 class="sec-label" style="margin-bottom:32px">// agora mesmo</h3>
+    <div class="currently-grid">
+      <article class="currently-card">
+        <div class="currently-icon">⚛️</div>
+        <div class="currently-info">
+          <h4 class="currently-card-title">
+            <span class="status-dot sd-green" aria-label="In progress"></span>
+            <span>Interfaces React + TypeScript</span>
+          </h4>
+          <p>Criando componentes interativos com tipagem forte e hooks avançados.</p>
+        </div>
+      </article>
+      <article class="currently-card">
+        <div class="currently-icon">🌐</div>
+        <div class="currently-info">
+          <h4 class="currently-card-title">
+            <span class="status-dot sd-green" aria-label="In progress"></span>
+            <span>Integrando APIs Modernas</span>
+          </h4>
+          <p>Consumindo e conectando APIs em projetos reais com async/await.</p>
+        </div>
+      </article>
+      <article class="currently-card">
+        <div class="currently-icon">✨</div>
+        <div class="currently-info">
+          <h4 class="currently-card-title">
+            <span class="status-dot sd-yellow" aria-label="In progress"></span>
+            <span>CSS Avançado</span>
+          </h4>
+          <p>Aprimorando JavaScript moderno, CSS animations e micro-interações.</p>
+        </div>
+      </article>
+      <article class="currently-card">
+        <div class="currently-icon">🔧</div>
+        <div class="currently-info">
+          <h4 class="currently-card-title">
+            <span class="status-dot sd-cyan" aria-label="In progress"></span>
+            <span>Refatorando Código</span>
+          </h4>
+          <p>Melhorando legibilidade, performance e padrões de arquitetura.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══════════════════════ CONTACT SECTION ══════════════════════ -->
+<section id="contact">
+  <div class="contact-wrap">
+    <header class="contact-top reveal">
+      <div class="sec-label">// 05 — contato</div>
+      <h2 class="sec-title">Vamos <span>conversar?</span></h2>
+      <p class="sec-sub">Se quiser trocar ideia, colaborar em projetos ou discutir oportunidades — estou disponível!</p>
+    </header>
+
+    <div class="contact-grid reveal">
+      <a 
+        href="https://linkedin.com/in/salatiel-barros-079317359" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="contact-card"
+      >
+        <span class="contact-card-icon">💼</span>
+        <h3 class="contact-card-name">LinkedIn</h3>
+        <span class="contact-card-val">salatiel-barros</span>
+      </a>
+      <a 
+        href="mailto:salatiel.it.br@gmail.com" 
+        class="contact-card"
+      >
+        <span class="contact-card-icon">📧</span>
+        <h3 class="contact-card-name">Gmail</h3>
+        <span class="contact-card-val">salatiel.it.br@gmail.com</span>
+      </a>
+      <a 
+        href="https://github.com/salatiel-dev" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="contact-card"
+      >
+        <span class="contact-card-icon">🐙</span>
+        <h3 class="contact-card-name">GitHub</h3>
+        <span class="contact-card-val">@salatiel-dev</span>
+      </a>
+      <div class="contact-card" style="cursor:default;border-style:dashed">
+        <span class="contact-card-icon">📍</span>
+        <h3 class="contact-card-name">Localização</h3>
+        <span class="contact-card-val">Brasília, DF — Brasil</span>
+      </div>
+    </div>
+
+    <div class="contact-avail reveal">
+      <span class="status-dot sd-green"></span>
+      <span><strong>Disponível para trabalho</strong> · Aberto a oportunidades presenciais em Brasília e remotas</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer role="contentinfo">
+  <div class="footer-left">
+    <div class="nav-logo-dot"></div>
+    <span>salatiel-dev</span>
+  </div>
+  <div class="footer-center">Feito com ❤️ e muito ☕ · Brasília, BR</div>
+  <nav class="footer-right">
+    <a 
+      href="https://github.com/salatiel-dev" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      class="f-link"
+    >
+      GitHub
+    </a>
+    <a 
+      href="https://linkedin.com/in/salatiel-barros-079317359" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      class="f-link"
+    >
+      LinkedIn
+    </a>
+    <a href="mailto:salatiel.it.br@gmail.com" class="f-link">E-mail</a>
+  </nav>
+</footer>
+
+<div class="footer-copy">
+  <span>© 2025 Salatiel Barros. Todos os direitos reservados.</span>
+  <span style="font-family:var(--mono)">
+    <a href="https://github.com/salatiel-dev" rel="noopener noreferrer">github.com/salatiel-dev</a>
+  </span>
+</div>
+
+<!-- External Scripts - In correct order of dependency -->
+<script src="js/config.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
