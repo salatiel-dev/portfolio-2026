@@ -22,7 +22,22 @@ body {
   color: #dde4ee;
   font-family: 'JetBrains Mono', monospace;
   overflow-x: hidden;
-  cursor: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.project-tags,
+.pc-tags {
+  list-style: none;
+}
+
+.project-desc strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 /* ── CSS VARIABLES ── */
@@ -1286,6 +1301,17 @@ section {
   margin-bottom: 16px;
 }
 
+.pc-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  background: var(--surface);
+}
+
 .pc-name {
   font-family: var(--display);
   font-size: 17px;
@@ -1745,6 +1771,14 @@ footer {
 }
 
 .footer-right {
+  position: static;
+  height: auto;
+  inset: auto;
+  z-index: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
   display: flex;
   justify-content: flex-end;
   gap: 16px;
@@ -1905,5 +1939,55 @@ footer {
   }
   .hero-stats {
     gap: 24px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #cursor,
+  #cursor-ring {
+    display: none;
+  }
+
+  #mobile-nav {
+    overflow-y: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-stat-num {
+    font-size: 28px;
+  }
+  .project-featured {
+    padding: 24px;
+  }
+  .project-links,
+  .project-card {
+    min-width: 0;
+  }
+  .pc-link {
+    min-height: 44px;
+  }
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

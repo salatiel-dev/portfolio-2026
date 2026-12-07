@@ -8,6 +8,7 @@ const App = {
    * Initialize all application modules
    */
   init() {
+    PortfolioMetricsModule.init();
     LoaderModule.init();
     CursorModule.init();
     ScrollModule.init();

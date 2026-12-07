@@ -170,6 +170,7 @@ const ParticleModule = {
   particles: [],
 
   init() {
+    if (window.matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches) return;
     this.canvas = getElement('particles-canvas');
     if (!this.canvas) return;
 
@@ -331,6 +332,28 @@ const TechBarsModule = {
 // ═══════════════════════════════════════════════════════
 // COUNTER ANIMATION MODULE
 // ═══════════════════════════════════════════════════════
+const PortfolioMetricsModule = {
+  init() {
+    const projectCount = getElements('[data-project-card]').length;
+    const technologyCount = getElements('[data-tech-item]').length;
+
+    this.setCount('projects', projectCount);
+    this.setCount('technologies', technologyCount);
+
+    const yearElement = getElement('current-year');
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+  },
+
+  setCount(source, value) {
+    getElements(`[data-count-source="${source}"]`).forEach((element) => {
+      element.setAttribute('data-count', value);
+      element.textContent = value;
+    });
+  }
+};
+
 const CounterModule = {
   animateAll() {
     const counterElements = getElements('[data-count]');
