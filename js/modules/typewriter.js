@@ -6,6 +6,12 @@ export function startTypewriter() {
   const terminalRest = getElementById('term-rest');
   if (!typewriter) return;
 
+  if (window.matchMedia(CONFIG.REDUCED_MOTION_QUERY).matches) {
+    typewriter.textContent = CONFIG.TYPEWRITER_TEXT;
+    showTerminalRest(terminalRest);
+    return;
+  }
+
   let currentIndex = 0;
 
   const interval = setInterval(() => {

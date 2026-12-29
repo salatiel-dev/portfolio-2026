@@ -128,3 +128,23 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* The custom cursor is off with reduced motion, so the system pointer must come back */
+@media (prefers-reduced-motion: reduce) {
+  #cursor,
+  #cursor-ring {
+    display: none;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  a,
+  button,
+  .btn,
+  .nav-menu-btn,
+  #scroll-top {
+    cursor: pointer;
+  }
+}

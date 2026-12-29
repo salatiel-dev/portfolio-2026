@@ -2,7 +2,12 @@ import { CONFIG } from '../config.js';
 import { getElements } from '../utils/dom.js';
 
 export function animateCounters() {
-  getElements('[data-count]').forEach(animateCounter);
+  const hasReducedMotion = window.matchMedia(CONFIG.REDUCED_MOTION_QUERY).matches;
+  getElements('[data-count]').forEach(hasReducedMotion ? showFinalValue : animateCounter);
+}
+
+function showFinalValue(element) {
+  element.textContent = element.dataset.count;
 }
 
 function animateCounter(element) {

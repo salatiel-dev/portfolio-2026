@@ -3,6 +3,10 @@ import { getElementById } from '../utils/dom.js';
 import { lerp } from '../utils/math.js';
 
 export function initCursor() {
+  const hasFinePointer = window.matchMedia(CONFIG.FINE_POINTER_QUERY).matches;
+  const hasReducedMotion = window.matchMedia(CONFIG.REDUCED_MOTION_QUERY).matches;
+  if (!hasFinePointer || hasReducedMotion) return;
+
   const cursor = getElementById('cursor');
   const ring = getElementById('cursor-ring');
   if (!cursor || !ring) return;
