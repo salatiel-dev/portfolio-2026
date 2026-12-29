@@ -2,8 +2,16 @@
 @media (max-width: 1024px) {
   .about-grid {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
   .about-img-wrap {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .about-traits,
+  .about-deco-1,
+  .about-deco-2 {
     display: none;
   }
   .stack-layout {
