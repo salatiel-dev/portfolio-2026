@@ -1,0 +1,150 @@
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about-img-wrap {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .about-traits,
+  .about-deco-1,
+  .about-deco-2 {
+    display: none;
+  }
+  .stack-layout {
+    grid-template-columns: 1fr;
+  }
+  .projects-small {
+    grid-template-columns: 1fr 1fr;
+  }
+  .project-featured {
+    grid-template-columns: 1fr;
+  }
+  .project-visual {
+    display: none;
+  }
+  .learning-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 0 20px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .nav-menu-btn {
+    display: flex;
+  }
+  section,
+  .hero {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .divider {
+    margin: 0 20px;
+  }
+  .projects-small {
+    grid-template-columns: 1fr;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  footer {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 12px;
+  }
+  .footer-right {
+    justify-content: center;
+  }
+  .footer-copy {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .stat-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scroll-hint {
+    left: 20px;
+  }
+  .hero-stats {
+    gap: 24px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #cursor,
+  #cursor-ring {
+    display: none;
+  }
+
+  #mobile-nav {
+    overflow-y: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-stat-num {
+    font-size: 28px;
+  }
+  .project-featured {
+    padding: 24px;
+  }
+  .project-links,
+  .project-card {
+    min-width: 0;
+  }
+  .pc-link {
+    min-height: 44px;
+  }
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The custom cursor is off with reduced motion, so the system pointer must come back */
+@media (prefers-reduced-motion: reduce) {
+  #cursor,
+  #cursor-ring {
+    display: none;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  a,
+  button,
+  .btn,
+  .nav-menu-btn,
+  #scroll-top {
+    cursor: pointer;
+  }
+}

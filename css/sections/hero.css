@@ -1,0 +1,135 @@
+/* ── CANVAS PARTICLES ── */
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 60px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-inner {
+  max-width: 900px;
+  width: 100%;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--green);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  background: rgba(40, 167, 69, 0.07);
+  padding: 5px 14px;
+  border-radius: 2px;
+  margin-bottom: 32px;
+  letter-spacing: 0.1em;
+  animation: fadeSlideUp 0.5s ease both;
+}
+
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulseDot 1.5s infinite;
+}
+
+.hero-h1 {
+  font-family: var(--display);
+  font-size: clamp(52px, 10vw, 110px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  animation: fadeSlideUp 0.5s 0.1s ease both;
+}
+
+.hero-h1 .line2 {
+  color: var(--green);
+}
+
+.hero-h1 .line3 {
+  -webkit-text-stroke: 1px var(--border2);
+  color: transparent;
+  font-size: clamp(40px, 7vw, 80px);
+}
+
+.hero-desc-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 32px;
+  animation: fadeSlideUp 0.5s 0.2s ease both;
+}
+
+.hero-desc-line {
+  width: 40px;
+  height: 1px;
+  background: var(--green);
+  flex-shrink: 0;
+  margin-top: 12px;
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: var(--muted2);
+  line-height: 1.8;
+  max-width: 500px;
+}
+
+.hero-desc em {
+  color: var(--green);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  animation: fadeSlideUp 0.5s 0.3s ease both;
+}
+
+/* ── HERO STATS ── */
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  animation: fadeSlideUp 0.5s 0.5s ease both;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+}
+
+.hero-stat-num {
+  font-family: var(--display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--green);
+  display: block;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  display: block;
+  letter-spacing: 0.08em;
+}
+
+.hero-h1 > span {
+  display: block;
+}

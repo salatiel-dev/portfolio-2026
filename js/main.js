@@ -1,29 +1,23 @@
-/**
- * Portfolio Application Bootstrap
- * Initializes all modules when the DOM is ready
- */
+import { animateCounters } from './modules/counter.js';
+import { initCursor } from './modules/cursor.js';
+import { initLoader } from './modules/loader.js';
+import { initMetrics } from './modules/metrics.js';
+import { initMobileNav } from './modules/mobile-nav.js';
+import { initParticles } from './modules/particles.js';
+import { initReveal } from './modules/reveal.js';
+import { initScroll } from './modules/scroll.js';
+import { initTechBars } from './modules/tech-bars.js';
+import { startTypewriter } from './modules/typewriter.js';
 
-const App = {
-  /**
-   * Initialize all application modules
-   */
-  init() {
-    PortfolioMetricsModule.init();
-    LoaderModule.init();
-    CursorModule.init();
-    ScrollModule.init();
-    ParticleModule.init();
-    RevealModule.init();
-    TechBarsModule.init();
-    MobileNavModule.init();
-  }
-};
-
-// Initialize app when DOM is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    App.init();
-  });
-} else {
-  App.init();
-}
+// Metrics runs first: the counters read the totals it writes
+initMetrics();
+initLoader(() => {
+  startTypewriter();
+  animateCounters();
+});
+initCursor();
+initScroll();
+initParticles();
+initReveal();
+initTechBars();
+initMobileNav();
