@@ -1,7 +1,7 @@
 /* ── SKILLS / LEARNING ── */
 .learning-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
@@ -47,12 +47,6 @@
   border: 1px solid rgba(40, 167, 69, 0.2);
 }
 
-.lc-badge.progress {
-  background: rgba(0, 212, 255, 0.1);
-  color: var(--cyan);
-  border-color: rgba(0, 212, 255, 0.2);
-}
-
 .lc-name {
   font-family: var(--display);
   font-size: 18px;
@@ -64,28 +58,6 @@
   font-size: 12px;
   color: var(--muted2);
   line-height: 1.7;
-  margin-bottom: 16px;
-}
-
-.lc-items {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.lc-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted2);
-}
-
-.lc-item::before {
-  content: '▸';
-  color: var(--green);
-  font-size: 10px;
-  flex-shrink: 0;
 }
 
 .status-dot {

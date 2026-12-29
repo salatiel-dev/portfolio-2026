@@ -6,7 +6,6 @@ import { initMobileNav } from './modules/mobile-nav.js';
 import { initParticles } from './modules/particles.js';
 import { initReveal } from './modules/reveal.js';
 import { initScroll } from './modules/scroll.js';
-import { initTechBars } from './modules/tech-bars.js';
 import { startTypewriter } from './modules/typewriter.js';
 
 // Metrics runs first: the counters read the totals it writes
@@ -19,5 +18,4 @@ initCursor();
 initScroll();
 initParticles();
 initReveal();
-initTechBars();
 initMobileNav();
