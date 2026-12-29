@@ -284,3 +284,24 @@
 .github-cta-text span {
   color: var(--green);
 }
+
+.project-problem {
+  color: var(--text);
+  line-height: 1.7;
+  padding-left: 10px;
+  border-left: 2px solid var(--green);
+  margin-bottom: 16px;
+}
+
+.project-problem strong {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.project-problem-featured {
+  font-size: 13px;
+}
+
+.pc-problem {
+  font-size: 12px;
+}
