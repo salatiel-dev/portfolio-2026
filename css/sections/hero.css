@@ -129,3 +129,7 @@
   display: block;
   letter-spacing: 0.08em;
 }
+
+.hero-h1 > span {
+  display: block;
+}

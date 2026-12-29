@@ -138,3 +138,7 @@ nav {
 #mobile-nav a:hover {
   color: var(--green);
 }
+
+.nav-logo-suffix {
+  color: var(--muted);
+}

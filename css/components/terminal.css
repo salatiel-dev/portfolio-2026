@@ -81,3 +81,19 @@
 #term-rest {
   display: none;
 }
+
+.term-dot-close {
+  background: #ff5f57;
+}
+
+.term-dot-minimize {
+  background: #febc2e;
+}
+
+.term-dot-maximize {
+  background: #28c840;
+}
+
+.term-command {
+  margin-top: 8px;
+}

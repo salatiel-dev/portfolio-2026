@@ -205,3 +205,10 @@
   height: 100%;
   object-fit: cover;
 }
+
+.about-hobbies-title {
+  font-size: 13px;
+  color: var(--muted2);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}

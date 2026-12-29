@@ -72,3 +72,7 @@ footer {
 .footer-copy a:hover {
   opacity: 0.8;
 }
+
+.footer-link {
+  font-family: var(--mono);
+}

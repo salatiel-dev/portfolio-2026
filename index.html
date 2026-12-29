@@ -8,6 +8,8 @@
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Salatiel Barros · Desenvolvedor Web"/>
   <meta property="og:description" content="Conheça projetos, competências e serviços de desenvolvimento web e soluções digitais."/>
+  <meta property="og:url" content="https://salatiel-dev.github.io/portfolio-2026/"/>
+  <meta property="og:image" content="https://salatiel-dev.github.io/portfolio-2026/assets/images/salatiel-foto-perfil-800.jpg"/>
   <title>Salatiel Barros · Desenvolvedor Web e Soluções Digitais</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' font-family='monospace' fill='%2328a745'%3ESB%3C/text%3E%3C/svg%3E"/>
   
@@ -47,7 +49,7 @@
 <!-- SCROLL TO TOP BUTTON -->
 <button 
   id="scroll-top" 
-  aria-label="Scroll to top"
+  aria-label="Voltar ao topo"
   title="Voltar ao topo"
 >
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -72,10 +74,10 @@
 </div>
 
 <!-- ══════════════════════ NAVIGATION ══════════════════════ -->
-<nav role="navigation" aria-label="Main navigation">
+<nav role="navigation" aria-label="Navegação principal">
   <div class="nav-logo">
     <div class="nav-logo-dot"></div>
-    <span>salatiel<span style="color:var(--muted)">-dev</span></span>
+    <span>salatiel<span class="nav-logo-suffix">-dev</span></span>
   </div>
   
   <ul class="nav-links">
@@ -89,7 +91,7 @@
   <button 
     class="nav-menu-btn" 
     id="menuBtn" 
-    aria-label="Toggle navigation menu"
+    aria-label="Abrir ou fechar o menu"
     aria-expanded="false"
     aria-controls="mobile-nav"
   >
@@ -103,7 +105,7 @@
 <nav 
   id="mobile-nav" 
   role="navigation" 
-  aria-label="Mobile navigation"
+  aria-label="Menu para celular"
   aria-hidden="true"
 >
   <a href="#about" class="mobile-link">About</a>
@@ -122,9 +124,9 @@
     </div>
 
     <h1 class="hero-h1">
-      <div>Salatiel</div>
-      <div class="line2">Barros</div>
-      <div class="line3">Desenvolvedor Web</div>
+      <span>Salatiel</span>
+      <span class="line2">Barros</span>
+      <span class="line3">Desenvolvedor Web</span>
     </h1>
 
     <div class="hero-desc-row">
@@ -148,22 +150,22 @@
     </div>
 
     <!-- Terminal Output -->
-    <div class="hero-terminal" role="region" aria-label="Terminal output">
+    <div class="hero-terminal" role="region" aria-label="Saída do terminal">
       <header class="term-bar">
-        <span class="term-dot" style="background:#ff5f57"></span>
-        <span class="term-dot" style="background:#febc2e"></span>
-        <span class="term-dot" style="background:#28c840"></span>
+        <span class="term-dot term-dot-close"></span>
+        <span class="term-dot term-dot-minimize"></span>
+        <span class="term-dot term-dot-maximize"></span>
         <span class="term-bar-title">salatiel@portfolio ~ zsh</span>
       </header>
       <article class="term-body" id="terminal-output">
         <div><span class="tp">❯ </span><span class="tc" id="type1"></span></div>
         <div id="term-rest">
           <div><span class="to">→ </span><span class="tv">Salatiel Barros</span><span class="to"> | Desenvolvedor Web</span></div>
-          <div style="margin-top:8px"><span class="tp">❯ </span><span class="tc">cat stack.json</span></div>
+          <div class="term-command"><span class="tp">❯ </span><span class="tc">cat stack.json</span></div>
           <div><span class="to">→ </span><span class="tv">HTML5</span><span class="to">, </span><span class="tv">CSS3</span><span class="to">, </span><span class="tv">JavaScript</span></div>
-          <div style="margin-top:8px"><span class="tp">❯ </span><span class="tc">echo $LOCATION</span></div>
+          <div class="term-command"><span class="tp">❯ </span><span class="tc">echo $LOCATION</span></div>
           <div><span class="to">→ </span><span class="ty">Brasil · Disponível para trabalho remoto</span></div>
-          <div style="margin-top:8px"><span class="tp">❯ </span><span class="tc">git log --oneline -1</span></div>
+          <div class="term-command"><span class="tp">❯ </span><span class="tc">git log --oneline -1</span></div>
           <div><span class="to">→ </span><span class="tv">a3f9d2e</span><span class="to"> always learning, always building</span><span class="tcursor"></span></div>
         </div>
       </article>
@@ -277,7 +279,7 @@
         </div>
       </div>
 
-      <p style="font-size:13px;color:var(--muted2);margin-bottom:16px;letter-spacing:.05em">INTERESSES & HOBBIES</p>
+      <p class="about-hobbies-title">INTERESSES & HOBBIES</p>
       <div class="about-hobbies">
         <div class="hobby-tag">🎮 Gaming</div>
         <div class="hobby-tag">🎵 Música</div>
@@ -290,9 +292,9 @@
   </div>
 
   <!-- Timeline -->
-  <div class="timeline-section reveal" style="margin-top:80px">
-    <h3 class="sec-label" style="margin-bottom:32px">// trajetória profissional</h3>
-    <div class="about-bio" style="max-width:760px">
+  <div class="timeline-section reveal">
+    <h3 class="sec-label">// trajetória profissional</h3>
+    <div class="about-bio">
       Minha trajetória vem sendo construída por meio de projetos práticos e estudos de desenvolvimento web.
       Atualmente, aprofundo o uso de HTML, CSS e JavaScript e estudo React, TypeScript, backend e infraestrutura
       para ampliar as soluções que consigo implementar.
@@ -539,7 +541,7 @@
         <h3 class="contact-card-name">GitHub</h3>
         <span class="contact-card-val">@salatiel-dev</span>
       </a>
-      <div class="contact-card" style="cursor:default;border-style:dashed">
+      <div class="contact-card contact-card-static">
         <span class="contact-card-icon">📍</span>
         <h3 class="contact-card-name">Localização</h3>
         <span class="contact-card-val">Brasil · Trabalho remoto</span>
@@ -583,7 +585,7 @@
 
 <div class="footer-copy">
   <span>© <span id="current-year">2026</span> Salatiel Barros. Todos os direitos reservados.</span>
-  <span style="font-family:var(--mono)">
+  <span class="footer-link">
     <a href="https://github.com/salatiel-dev" rel="noopener noreferrer">github.com/salatiel-dev</a>
   </span>
 </div>

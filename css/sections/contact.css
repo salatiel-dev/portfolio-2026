@@ -90,3 +90,8 @@
 .contact-avail strong {
   color: var(--green);
 }
+
+.contact-card-static {
+  cursor: default;
+  border-style: dashed;
+}
