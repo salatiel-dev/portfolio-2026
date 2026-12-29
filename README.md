@@ -8,7 +8,7 @@ Site pessoal com meus projetos, competências, trajetória e formas de contato.
 
 HTML, CSS e JavaScript puros, com módulos ES nativos. Não há framework, etapa de build nem dependências para instalar. A publicação é feita pelo GitHub Pages.
 
-As fontes (Google Fonts) e algumas imagens de projetos são carregadas de outros endereços, por isso precisam de internet.
+As fontes (Google Fonts) são carregadas de outro endereço, por isso precisam de internet.
 
 ## Como rodar localmente
 
@@ -33,7 +33,7 @@ portfolio-2026/
 ├── index.html           # conteúdo da página
 ├── assets/
 │   ├── certificates/    # imagens dos certificados
-│   └── images/          # foto de perfil e imagem de compartilhamento
+│   └── images/          # foto de perfil, prints dos projetos e imagem de compartilhamento
 ├── css/
 │   ├── base/            # variáveis, reset e animações compartilhadas
 │   ├── layout/          # menu, base das seções e rodapé
