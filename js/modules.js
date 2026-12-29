@@ -365,13 +365,12 @@ const CounterModule = {
 
   animateCounter(element) {
     const targetValue = parseInt(element.dataset.count, 10);
-    const suffix = element.dataset.suffix || '';
     let currentValue = 0;
     const increment = targetValue / CONFIG.COUNTER_DURATION;
 
     const counterInterval = setInterval(() => {
       currentValue = Math.min(currentValue + increment, targetValue);
-      element.textContent = Math.floor(currentValue) + suffix;
+      element.textContent = Math.floor(currentValue);
 
       if (currentValue >= targetValue) {
         clearInterval(counterInterval);
