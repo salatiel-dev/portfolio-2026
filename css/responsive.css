@@ -18,7 +18,7 @@
     grid-template-columns: 1fr;
   }
   .projects-small {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
   .project-featured {
     grid-template-columns: 1fr;
@@ -45,9 +45,6 @@
   }
   .divider {
     margin: 0 20px;
-  }
-  .projects-small {
-    grid-template-columns: 1fr;
   }
   .contact-grid {
     grid-template-columns: 1fr;

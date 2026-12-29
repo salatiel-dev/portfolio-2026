@@ -149,7 +149,7 @@
 
 .projects-small {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
@@ -185,11 +185,6 @@
 
 .project-card:hover::after {
   transform: scaleX(1);
-}
-
-.pc-icon {
-  font-size: 28px;
-  margin-bottom: 16px;
 }
 
 .pc-image {
