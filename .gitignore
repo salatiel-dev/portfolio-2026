@@ -5,3 +5,6 @@ Thumbs.db
 .env.*
 !.env.example
 .vscode/
+
+# Foto original: o site usa as versões de 400 e 800 px
+assets/images/salatiel.jpeg
