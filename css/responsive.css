@@ -23,9 +23,6 @@
   .project-featured {
     grid-template-columns: 1fr;
   }
-  .project-visual {
-    display: none;
-  }
   .learning-layout {
     grid-template-columns: 1fr;
   }
