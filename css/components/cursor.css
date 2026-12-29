@@ -1,0 +1,40 @@
+/* ── CUSTOM CURSOR ── */
+#cursor {
+  width: 12px;
+  height: 12px;
+  background: var(--green);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: normal;
+}
+
+#cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(40, 167, 69, 0.5);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+body:has(a:hover) #cursor {
+  background: var(--cyan);
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+body:has(a:hover) #cursor-ring {
+  border-color: rgba(0, 212, 255, 0.5);
+  width: 48px;
+  height: 48px;
+}

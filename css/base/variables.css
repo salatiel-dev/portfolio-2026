@@ -1,0 +1,19 @@
+/* ── CSS VARIABLES ── */
+:root {
+  --bg: #060809;
+  --surface: #0d1117;
+  --card: #111820;
+  --border: #1e2a38;
+  --border2: #253347;
+  --green: #28a745;
+  --green2: #2dba4e;
+  --green-dim: #1a6b2e44;
+  --green-glow2: rgba(40, 167, 69, 0.08);
+  --cyan: #00d4ff;
+  --yellow: #f0c040;
+  --text: #dde4ee;
+  --muted: #5a6a7e;
+  --muted2: #7a8fa6;
+  --display: 'Clash Display', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}

@@ -1,0 +1,103 @@
+/* ── SKILLS / LEARNING ── */
+.learning-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.learning-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.learning-card:hover {
+  border-color: rgba(40, 167, 69, 0.3);
+  transform: translateY(-3px);
+}
+
+.lc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.lc-icon-wrap {
+  width: 44px;
+  height: 44px;
+  background: var(--green-glow2);
+  border: 1px solid var(--green-dim);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.lc-badge {
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  background: rgba(40, 167, 69, 0.15);
+  color: var(--green);
+  border: 1px solid rgba(40, 167, 69, 0.2);
+}
+
+.lc-badge.progress {
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--cyan);
+  border-color: rgba(0, 212, 255, 0.2);
+}
+
+.lc-name {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.lc-desc {
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.lc-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted2);
+}
+
+.lc-item::before {
+  content: '▸';
+  color: var(--green);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.sd-green {
+  background: var(--green);
+  animation: pulseDot 1.5s infinite;
+}
